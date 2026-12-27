@@ -1,0 +1,13 @@
+node_modules/
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.env
+.screenshots/
+.DS_Store
+
+# 交付包与个人资料，不入库
+*.zip
+简历/

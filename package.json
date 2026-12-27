@@ -1,0 +1,18 @@
+{
+  "name": "ai-observation-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI 数据采集与分析工作台 MVP：数据接入 → 任务状态 → AI 分析 → 结果展示 → 巡检/恢复",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node --watch src/server.mjs",
+    "db:init": "node src/cli.mjs init",
+    "db:seed": "node src/cli.mjs seed",
+    "db:reset": "node src/cli.mjs reset",
+    "test": "node --test"
+  }
+}

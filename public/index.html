@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 数据采集与分析工作台</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%234f46e5'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white'>A</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/overview">
+        <span class="brand-mark">AI</span>
+        <span class="brand-text">
+          <strong>AI 数据采集与分析工作台</strong>
+          <small>监测对象 · 任务 · 分析 · 巡检</small>
+        </span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#/overview" data-nav="overview">总览</a>
+        <a href="#/tasks" data-nav="tasks">任务</a>
+        <a href="#/audit" data-nav="audit">巡检与修复</a>
+      </nav>
+      <div class="topbar-actions">
+        <span class="badge" id="llm-badge" title="模型模式">MOCK</span>
+        <span class="badge badge-neutral" id="data-badge">数据加载中</span>
+        <button class="btn btn-primary" id="btn-import">加载测试数据</button>
+        <button class="btn btn-ghost" id="btn-reset" title="清库并重新导入">重置</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+    <div class="page-loading">加载中…</div>
+  </main>
+
+  <div class="toast-wrap" id="toast-wrap"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

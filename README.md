@@ -71,7 +71,7 @@ $env:LLM_MODE='live'; $env:LLM_BASE_URL='https://api.openai.com/v1'; $env:LLM_AP
 | B 前端总览 | 应有/有效/异常/完成率 + 提及率；品牌/资产/平台/日期筛选；按日/按平台对比；报表口径差额提示 |
 | C 任务列表与详情 | 业务键、提问、最近状态、失败原因、尝试次数；详情含原始回答、结构化结论、证据高亮、引用核验、执行历史、版本对比、修复留痕 |
 | D AI 分析 | `POST /api/tasks/{key}/reanalyze` 异步重解析；输出 summary / brand_mentioned / recommended / evidence_text / citation_urls / risk_flags；JSON 结构与证据/引用双重校验；失败结果保留并标注 |
-| E 巡检与修复 | 10 条规则（缺失/采集失败/分析失败/排队卡住/运行卡住/完成无结果/证据不一致/引用不支持/重复执行/报表不一致）；`recollect`/`retry`/`reanalyze` 三种补偿，记录修复前后状态 |
+| E 巡检与修复 | 12 条规则（缺失/采集失败/排队卡住/运行卡住/分析失败/完成无结果/证据不可追溯/引用来源不支持/结构错误/重复执行/报表不一致/缺少引用）；`recollect`/`retry`/`reanalyze` 三种补偿，记录修复前后状态 |
 | F API 与可靠性 | 所有按钮调用后端；Job 队列 + SSE + 轮询；入口唯一键 + 事务内版本号 + worker 租约 + 采集内容哈希四层幂等 |
 
 ## 5. 已验证数字（`npm test` 会断言）
@@ -130,7 +130,7 @@ Content-Type: application/json
 
 ## 8. 演示路径（5–7 分钟）
 
-配套录屏：`演示录屏_卢逸天.mp4`（约 80 秒，浏览器真实操作录制：筛选 → 任务 → 详情/版本 → 重新解析 → 巡检 → 修复 → 复跑巡检，底部带字幕）。现场可按下面 7 步展开到 5–7 分钟。
+配套录屏：[docs/demo.mp4](docs/demo.mp4)（约 80 秒，浏览器真实操作录制：筛选 → 任务 → 详情/版本 → 重新解析 → 巡检 → 修复 → 复跑巡检，底部带字幕）。现场可按下面 7 步展开到 5–7 分钟。
 
 1. 打开首页，点「加载测试数据」→ 提示幂等（无新增）。
 2. 筛选 `伏能电池 + Gemini + 2026-10-12` → 应有 4 / 有效 3 / 提及率 66.7%；页面提示报表声称 4，虚高。
@@ -155,7 +155,7 @@ Content-Type: application/json
 │  ├─ validator.mjs     # 证据与引用校验
 │  ├─ actions.mjs       # 补采/重试/重解析 + 留痕
 │  ├─ jobs.mjs          # 队列、租约、worker
-│  ├─ audit.mjs         # 10 条巡检规则
+│  ├─ audit.mjs         # 12 条巡检规则
 │  └─ cli.mjs           # init / seed / reset
 ├─ public/              # 无构建前端（原生 ES 模块 + CSS）
 ├─ tests/               # golden + 幂等断言
